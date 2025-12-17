@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Sachini ❤️ From Yomal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Romantic Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #ff4b92, transparent 40%),
+        radial-gradient(circle at bottom right, #5b2cff, transparent 40%),
+        #05020b;
+      color: #fdf7ff;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .float-heart {
+      position: fixed;
+      bottom: -30px;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, #ff4b92, #ff1744);
+      transform: rotate(45deg);
+      animation: floatUp 9s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    .float-heart::before,
+    .float-heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .float-heart::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .float-heart::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg) scale(0.9);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-60vh) rotate(45deg) scale(1.1);
+      }
+      100% {
+        transform: translateY(-120vh) rotate(45deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    /* Heart Trail */
+    .trail-heart {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffe8f4, #ff4b92 40%, #ff1744 100%);
+      transform: rotate(45deg);
+      pointer-events: none;
+      opacity: 0;
+      animation: trailPop 0.8s ease-out forwards;
+      z-index: 999;
+    }
+
+    .trail-heart::before,
+    .trail-heart::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .trail-heart::before {
+      top: -7px;
+      left: 0;
+    }
+
+    .trail-heart::after {
+      left: -7px;
+      top: 0;
+    }
+
+    @keyframes trailPop {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -90%) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    /* Card (Glass Container) */
+    .card {
+      width: min(390px, 95vw);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 20px;
+      border-radius: 25px;
+      position: relative;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 0 40px rgba(255, 0, 80, 0.25);
+      text-align: center;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: conic-gradient(
+        rgba(255, 255, 255, 0.2),
+        rgba(255, 76, 136, 0.3),
+        rgba(92, 69, 255, 0.3),
+        transparent
+      );
+      z-index: -1;
+      opacity: 0.5;
+      filter: blur(3px);
+    }
+
+    .header {
+      font-size: 0.9rem;
+      color: #ffe6ff;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .header span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #ffeaff;
+      margin-bottom: 10px;
+    }
+
+    /* Envelope Container */
+    .envelope-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/2.5;
+      cursor: grab;
+      perspective: 800px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #180417, #23041d);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      z-index: 2;
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #5a0a2a, #2b0215);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: 0.9s ease;
+      z-index: 10;
+    }
+
+    /* Swipe bar */
+    .swipe-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff4b92, #ffd36a);
+      border-radius: 999px;
+      animation: pulseBar 1.4s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    @keyframes pulseBar {
+      0% {
+        transform: translateX(-50%) scaleX(0.9);
+      }
+      50% {
+        transform: translateX(-50%) scaleX(1.1);
+      }
+      100% {
+        transform: translateX(-50%) scaleX(0.9);
+      }
+    }
+
+    /* Letter (Glass Fullscreen) */
+    .letter {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 92%;
+      max-width: 420px;
+      transform: translate(-50%, -20%) scale(0.5) rotateX(40deg);
+      background: rgba(255, 255, 255, 0.14);
+      padding: 20px;
+      border-radius: 22px;
+      opacity: 0;
+      transition: 0.9s ease;
+      backdrop-filter: blur(18px);
+      z-index: 20;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.85),
+        0 0 25px rgba(255, 76, 136, 0.5);
+    }
+
+    .letter img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .letter h2,
+    .letter p,
+    #typedText,
+    .closing {
+      font-family: "Playfair Display", serif !important;
+      letter-spacing: 0.4px;
+    }
+
+    .letter h2 {
+      font-size: 1.2rem;
+      color: #ffd4f2;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .letter p {
+      font-size: 0.9rem;
+      color: #f9e8ff;
+      text-align: left;
+      line-height: 1.55;
+    }
+
+    .closing {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #ffb3da;
+    }
+
+    /* Open State */
+    .envelope-container.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-container.open .letter {
+      transform: translate(-50%, -58%) scale(1) rotateX(0);
+      opacity: 1;
+    }
+
+    /* Hide footer when letter pops */
+    .envelope-container.open ~ .footer {
+      display: none;
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      display: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 10, 25, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffe7ff;
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+    }
+
+    .music-btn.show {
+      display: inline-flex;
+    }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      opacity: 0.9;
+      color: #f1e5ff;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Music -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+  <button id="musicBtn" class="music-btn">▶ Play ❤️</button>
+
+  <div class="card">
+    <div class="header">
+      <span>For Sachini</span>
+      <span>From Yomal</span>
+    </div>
+
+    <div class="hint">
+      Swipe up or tap the envelope to open your letter 💌
+    </div>
+
+    <div class="envelope-container" id="env">
+      <div class="envelope-back"></div>
+      <div class="flap"></div>
+
+      <!-- The expanded letter -->
+      <div class="letter">
+        <img src="sy.png" alt="Sachini and Yomal" />
+
+        <h2>My Dear Sachi❤️</h2>
+
+        <p id="typedText"
+           data-text="I know I talked without caring… and I’m truly sorry.
+
+You didn’t deserve to feel hurt by my words.
+
+You are my happiness, my peace, and my favourite person.
+
+I promise to listen more, love more gently, and protect your heart always.
+
+No matter what happens, my heart still chooses you — every single day.">
+        </p>
+
+        <p class="closing">Always yours,<br />— Yomal 💗</p>
+      </div>
+
+      <div class="swipe-bar"></div>
+    </div>
+
+    <div class="footer">
+      Made with a sorry heart, endless love, and a little bit of code 💖
+    </div>
+  </div>
+
+  <script>
+    /* Floating Hearts */
+    function spawnHeart() {
+      const h = document.createElement("div");
+      h.className = "float-heart";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = 6 + Math.random() * 6 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 12000);
+    }
+    setInterval(spawnHeart, 350);
+
+    /* Heart Trail */
+    function heartTrail(x, y) {
+      const h = document.createElement("div");
+      h.className = "trail-heart";
+      h.style.left = x + "px";
+      h.style.top = y + "px";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 800);
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.pressure > 0) {
+        heartTrail(e.clientX, e.clientY);
+      }
+    });
+
+    document.addEventListener("pointerdown", (e) =>
+      heartTrail(e.clientX, e.clientY)
+    );
+
+    /* Envelope Open Logic */
+    const env = document.getElementById("env");
+    let startY = null;
+    let opened = false;
+
+    function openLetter() {
+      if (opened) return;
+      env.classList.add("open");
+      opened = true;
+      startTyping();
+      playMusic();
+    }
+
+    env.addEventListener("click", openLetter);
+
+    env.addEventListener("touchstart", (e) => {
+      startY = e.touches[0].clientY;
+    });
+
+    env.addEventListener("touchend", (e) => {
+      if (!startY) return;
+      if (startY - e.changedTouches[0].clientY > 30) {
+        openLetter();
+      }
+      startY = null;
+    });
+
+    env.addEventListener("mousedown", (e) => (startY = e.clientY));
+
+    document.addEventListener("mouseup", (e) => {
+      if (!startY) return;
+      if (startY - e.clientY > 30) {
+        openLetter();
+      }
+      startY = null;
+    });
+
+    /* Typing Animation */
+    function startTyping() {
+      const el = document.getElementById("typedText");
+      const text = el.getAttribute("data-text");
+      let i = 0;
+
+      el.textContent = "";
+
+      function type() {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, 28);
+        }
+      }
+      type();
+    }
+
+    /* Background Music */
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    function playMusic() {
+      music.play().catch(() => {
+        musicBtn.classList.add("show");
+      });
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸ Pause";
+      } else {
+        music.pause();
+        musicBtn.textContent = "▶ Play ❤️";
+      }
+    });
+
+    // Attempt autoplay
+    window.addEventListener("load", playMusic);
+  </script>
+</body>
+</html>
